@@ -29,14 +29,17 @@
 
 ### 方式 A：直接用已编译好的程序（最快）
 
-1. 下载本仓库（含 `bin\` 里已编译的 `basalt.exe` 等）；
-2. 把 `bin\`、`serve\`、`tools\`、`data\`、`docs\` 复制到 `D:\Basalt\`；
+1. 下载预编译包（含已编译的 `bin\basalt.exe`、`bin\cublas*_13.dll`、`serve\`、`tools\`）：
+   **[Release v0.7.2-ampere.1-3060](../../releases/latest)** → `basalt-v0.7.2-ampere.1-3060-windows-x64.zip`
+   （SHA-256 见同页 `SHA256SUMS.txt`）；
+2. 解压到 `D:\Basalt\`（压缩包内已是 `bin\ serve\ tools\ data\ docs\` 结构）；
 3. 准备运行环境：
    - NVIDIA 驱动 R580 或更新（本机 621.47）；
-   - CUDA 13 的 `cublas64_13.dll` / `cublasLt64_13.dll` 放到 `D:\Basalt\bin\`（或 CUDA 目录加入 PATH）；
    - Python 3.12：`cd D:\Basalt; uv sync` 或 `pip install -r requirements.txt`；
-4. 写 `D:\Basalt\basalt_config.json`（见下），把 API 密钥写进 `api-key.txt`；
+4. 把 `config.example.json` 改名 `basalt_config.json`，`model` 指向你的模型文件，密钥写进 `api-key.txt`；
 5. 双击 `start-basalt.cmd`，等日志出现 `loaded`。
+
+> GitHub 单文件上限 100 MB，`basalt.exe` 有 129 MB，所以程序不放仓库，放在 Release 里。
 
 ### 方式 B：自己重新编译（换卡/换 CUDA 时）
 
@@ -101,11 +104,12 @@ D:\Basalt-3060\build-3060.cmd
 | 路径 | 说明 |
 |---|---|
 | `src/` `include/` `serve/` `tools/` `cmake/` | Basalt 源码（Ampere 分支 + sm_86 补丁 + 别名补丁） |
-| `bin/` | 已在本机编译好的 Windows x64 可执行文件（`basalt.exe` 等） |
+| `bin/`（仅 Release） | 已编译的 Windows x64 可执行文件，见 **[Releases](../../releases/latest)** |
 | `data/` | 专家 profile、benchmark 夹具 |
 | `README-3060.md` | 构建环境、手动编译命令、关键补丁文件清单 |
+| `DEPLOY.md` | 从零部署与排错步骤 |
 | `build-3060.cmd` | 一键重编译脚本 |
-| `DEPLOY.md` | 更细的部署与排错步骤 |
+| `start-basalt.cmd` / `stop-basalt.cmd` | 双击启停 |
 
 ### 本仓库相对上游的关键改动
 
