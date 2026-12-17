@@ -1,0 +1,32 @@
+{
+  "version": 2,
+  "models": [
+    {
+      "model": "D:/ModelsBasalt/Qwen4-35B-A3B-uncensored-NVFP4.basalt",
+      "alias": "qwen4",
+      "aliases": [
+        "deepseek-v4.1-flash",
+        "deepseek4.1flsh",
+        "deepseek-v4-pro"
+      ],
+      "gpu": "0",
+      "kv": "nvfp4",
+      "max-context": 262144,
+      "max-running": 4,
+      "ple-io": "ram",
+      "drafter": "dflash2",
+      "spec": 8,
+      "vram-reserve-mib": 700
+    }
+  ],
+  "engine": {
+    "resident-experts": true,
+    "resident-budget-gib": 21,
+    "ram-reserve-mib": 2048,
+    "adapt-swaps": 128
+  },
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8080
+  }
+}

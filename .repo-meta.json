@@ -1,0 +1,7 @@
+{
+  "repo": "xiaohei939/Basalt-3060",
+  "description": "经过对 Basalt 源码重新编译，使其支持 RTX 3060 (sm_86) 显卡：内置 sm_86 FP8 prefill 回退内核与多模型别名补丁，可直接运行 Qwen4-35B-A3B NVFP4，256K 上下文、4 并发。创杰AI开源 ai.baimingnet.cn",
+  "homepage": "https://ai.baimingnet.cn",
+  "topics": ["basalt", "rtx3060", "sm86", "ampere", "llm-inference", "qwen4", "nvfp4", "local-llm"],
+  "visibility": "public"
+}
